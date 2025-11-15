@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row">
+    <div class="col-md-6">
+        {% if product.image %}
+        <img src="{{ product.image.url }}" class="img-fluid rounded">
+        {% endif %}
+    </div>
+
+    <div class="col-md-6">
+        <h2>{{ product.title }}</h2>
+        <p>{{ product.description }}</p>
+        <h4 class="text-success">${{ product.price }}</h4>
+
+        <a href="/add-to-cart/{{ product.id }}/" class="btn btn-success mt-2">Add To Cart</a>
+    </div>
+</div>
+
+<hr>
+
+<h4>User Comments</h4>
+{% for comment in comments %}
+<div class="border p-2 mb-2 rounded">
+    <strong>{{ comment.user.username }}:</strong> {{ comment.comment_text }}
+</div>
+{% empty %}
+<p>No comments yet</p>
+{% endfor %}
+
+<hr>
+<h4>Ratings</h4>
+{% for rate in rates %}
+⭐ {{ rate.rating }} by <b>{{ rate.user.username }}</b><br>
+{% empty %}
+<p>No ratings yet</p>
+{% endfor %}
+
+{% endblock %}
